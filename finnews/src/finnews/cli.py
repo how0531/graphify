@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
 
@@ -59,7 +59,11 @@ def crawl(
         raise typer.BadParameter(f"Unknown source {source!r}. Try: {list(CRAWLERS)}")
 
     settings = Settings.from_env()
-    since_dt = datetime.fromisoformat(since) if since else None
+    since_dt: Optional[datetime] = None
+    if since:
+        since_dt = datetime.fromisoformat(since)
+        if since_dt.tzinfo is None:
+            since_dt = since_dt.replace(tzinfo=timezone(timedelta(hours=8)))
     out = output or default_output_path(source, settings)
 
     crawler = CRAWLERS[source](settings)
