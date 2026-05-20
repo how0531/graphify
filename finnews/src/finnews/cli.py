@@ -22,6 +22,7 @@ from finnews.config import Settings
 from finnews.crawlers.base import BaseCrawler
 from finnews.crawlers.ctee import CteeCrawler
 from finnews.crawlers.mock import MockCrawler
+from finnews.crawlers.udn import UdnMoneyCrawler
 from finnews.pipeline import default_output_path, run
 
 app = typer.Typer(add_completion=False, no_args_is_help=True)
@@ -30,6 +31,7 @@ console = Console()
 CRAWLERS: dict[str, type[BaseCrawler]] = {
     "mock": MockCrawler,
     "ctee": CteeCrawler,
+    "udn": UdnMoneyCrawler,
 }
 
 
